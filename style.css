@@ -1,0 +1,232 @@
+/* General body styling */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f2f5;
+  transition: background-color 0.3s ease;
+}
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  min-height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  opacity: 0.3; /* Optional, to make the video less prominent */
+  pointer-events: none; /* Allows interaction with content on top */
+}
+
+
+/* Dark mode styling */
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+/* Main container styling */
+#main_container {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Heading styling */
+#heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+body.dark-mode #heading {
+  color: #ffffff;
+}
+
+/* Search bar styling */
+#search_bar {
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+#search_input {
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#search_input:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn_submit {
+  border-radius: 25px;
+  padding: 10px 20px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn_submit:hover {
+  transform: scale(1.05);
+}
+
+/* Dark/light mode buttons */
+.btn_dark_mode {
+  margin: 0 10px;
+  border-radius: 20px;
+  padding: 8px 20px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn_dark_mode:hover {
+  transform: scale(1.05);
+}
+
+/* Weather card styling */
+.weather_card, .future-weather-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 250px;
+}
+
+body.dark-mode .weather_card,
+body.dark-mode .future-weather-card {
+  background-color: #2c2c2c;
+  color: #ffffff;
+}
+
+.weather_card:hover, .future-weather-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Weather icon styling with transition */
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.weather-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+/* Temperature display styling */
+.temp_display {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* Converter buttons styling */
+#converter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+#degree_celsius, #fahreinheit {
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#degree_celsius:hover, #fahreinheit:hover {
+  transform: scale(1.05);
+}
+
+/* Future forecast container */
+#Future_data {
+  padding: 20px;
+}
+
+/* Card title and text */
+.card-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 1rem;
+  margin: 5px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  #heading {
+      font-size: 2rem;
+  }
+
+  .weather_card, .future-weather-card {
+      max-width: 100%;
+  }
+
+  #search_bar {
+      max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .btn_dark_mode {
+      margin: 5px;
+  }
+
+  #converter {
+      flex-direction: column;
+      gap: 5px;
+  }
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.3s ease;
+  background-color: transparent !important;
+  filter: brightness(1);
+}
+
+.weather-icon:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+  filter: brightness(1.1);
+}
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  animation: floatUpDown 3s ease-in-out infinite;
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.3s ease;
+  background-color: transparent !important;
+}
+
+/* Stop floating and scale on hover */
+.weather-icon:hover {
+  animation: none;
+  transform: scale(1.1);
+  opacity: 0.9;
+  filter: brightness(1.1);
+}
+
+/* Floating animation keyframes */
+@keyframes floatUpDown {
+  0%, 100% {
+      transform: translateY(0);
+  }
+  50% {
+      transform: translateY(-8px);
+  }
+}
+
+.weather_card .card-title,
+.weather_card .card-text,
+.future-weather-card .card-title,
+.future-weather-card .card-text {
+    font-family: 'Poppins', sans-serif;
+}
